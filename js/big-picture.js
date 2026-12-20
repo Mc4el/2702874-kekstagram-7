@@ -3,8 +3,8 @@ const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
 const socialCaption = bigPicture.querySelector('.social__caption');
 const commentsContainer = bigPicture.querySelector('.social__comments');
-const socialCommentCount = bigPicture.querySelector('.social__comment-count');
-const commentsCountElement = socialCommentCount.querySelector('.comments-count');
+const shownCommentsCountElement = bigPicture.querySelector('.social__comment-shown-count');
+const totalCommentsCountElement = bigPicture.querySelector('.social__comment-total-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const bigPictureCancel = bigPicture.querySelector('.big-picture__cancel');
 
@@ -44,14 +44,8 @@ const renderComments = () => {
   });
   commentsContainer.append(fragment);
 
-  // Обновляем текстовый узел перед span.comments-count
-  const textNode = Array.from(socialCommentCount.childNodes).find(
-    (node) => node.nodeType === Node.TEXT_NODE
-  );
-  if (textNode) {
-    textNode.textContent = `${shownCommentsCount} из `;
-  }
-  commentsCountElement.textContent = currentComments.length;
+  shownCommentsCountElement.textContent = shownCommentsCount;
+  totalCommentsCountElement.textContent = currentComments.length;
 
   if (shownCommentsCount >= currentComments.length) {
     commentsLoader.classList.add('hidden');
