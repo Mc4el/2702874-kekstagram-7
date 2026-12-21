@@ -102,7 +102,7 @@ const isEscapeKey = (evt) => evt.key === 'Escape';
 const isInputFocused = () => document.activeElement === hashtagInput || document.activeElement === descriptionInput;
 
 const onDocumentKeydown = (evt) => {
-  if (isEscapeKey(evt) && !isInputFocused()) {
+  if (isEscapeKey(evt) && !isInputFocused() && !document.querySelector('.error')) {
     evt.preventDefault();
     closeUploadForm();
   }
@@ -170,12 +170,12 @@ const showSuccessMessage = () => {
   function onSuccessButtonClick() {
     successMessage.remove();
     document.removeEventListener('keydown', onEscapeKey);
-    document.removeEventListener('click', onOutsideClick);
+    successMessage.removeEventListener('click', onOutsideClick);
   }
 
   successMessage.querySelector('.success__button').addEventListener('click', onSuccessButtonClick);
   document.addEventListener('keydown', onEscapeKey);
-  document.addEventListener('click', onOutsideClick);
+  successMessage.addEventListener('click', onOutsideClick);
 };
 
 const showErrorMessage = () => {
@@ -200,12 +200,12 @@ const showErrorMessage = () => {
   function onErrorButtonClick() {
     errorMessage.remove();
     document.removeEventListener('keydown', onEscapeKey);
-    document.removeEventListener('click', onOutsideClick);
+    errorMessage.removeEventListener('click', onOutsideClick);
   }
 
   errorMessage.querySelector('.error__button').addEventListener('click', onErrorButtonClick);
   document.addEventListener('keydown', onEscapeKey);
-  document.addEventListener('click', onOutsideClick);
+  errorMessage.addEventListener('click', onOutsideClick);
 };
 
 const blockSubmitButton = () => {

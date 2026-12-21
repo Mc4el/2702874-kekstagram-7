@@ -13,7 +13,7 @@ const EFFECTS = {
     max: 1,
     step: 0.1,
     start: 1,
-    format: (value) => value.toFixed(1)
+    format: (value) => Number(value.toFixed(1))
   },
   sepia: {
     filter: (value) => `sepia(${value})`,
@@ -21,7 +21,7 @@ const EFFECTS = {
     max: 1,
     step: 0.1,
     start: 1,
-    format: (value) => value.toFixed(1)
+    format: (value) => Number(value.toFixed(1))
   },
   marvin: {
     filter: (value) => `invert(${value}%)`,
@@ -37,7 +37,7 @@ const EFFECTS = {
     max: 3,
     step: 0.1,
     start: 3,
-    format: (value) => value.toFixed(1)
+    format: (value) => Number(value.toFixed(1))
   },
   heat: {
     filter: (value) => `brightness(${value})`,
@@ -45,7 +45,7 @@ const EFFECTS = {
     max: 3,
     step: 0.1,
     start: 3,
-    format: (value) => value.toFixed(1)
+    format: (value) => Number(value.toFixed(1))
   }
 };
 

@@ -1,8 +1,8 @@
-const BASE_URL = 'https://29.javascript.htmlacademy.pro/kekstagram';
+const BASE_URL = 'https://32.javascript.htmlacademy.pro/kekstagram';
 
 const Route = {
   GET_DATA: `${BASE_URL}/data`,
-  SEND_DATA: BASE_URL,
+  SEND_DATA: `${BASE_URL}/`,
 };
 
 const Method = {
@@ -21,7 +21,16 @@ const load = (route, errorText, method = Method.GET, body = null) =>
       if (!response.ok) {
         throw new Error();
       }
-      return response.json();
+      return response.text();
+    })
+    .then((text) => {
+      if (!text) {
+        if (method === Method.POST) {
+          return null;
+        }
+        throw new Error();
+      }
+      return JSON.parse(text);
     })
     .catch(() => {
       throw new Error(errorText);
